@@ -17,7 +17,10 @@ fn key_path() -> Result<PathBuf> {
 pub fn generate(force: bool) -> Result<()> {
     let path = key_path()?;
     if path.exists() && !force {
-        bail!("{} already exists (use --force to overwrite)", path.display());
+        bail!(
+            "{} already exists (use --force to overwrite)",
+            path.display()
+        );
     }
 
     // The keys directory is private to the user as well.
@@ -39,7 +42,10 @@ pub fn generate(force: bool) -> Result<()> {
     writeln!(file, "{}", hex::encode(key.to_bytes()))?;
 
     println!("key written to {}", path.display());
-    println!("public key: {}", hex::encode(key.verifying_key().to_bytes()));
+    println!(
+        "public key: {}",
+        hex::encode(key.verifying_key().to_bytes())
+    );
     Ok(())
 }
 

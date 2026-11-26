@@ -71,7 +71,9 @@ enum TrustCommand {
 fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Genkey { force } => keys::generate(force),
-        Command::Pubkey { command: PubkeyCommand::Show } => keys::show_public(),
+        Command::Pubkey {
+            command: PubkeyCommand::Show,
+        } => keys::show_public(),
         Command::Trust { command } => match command {
             TrustCommand::Add { name, pubkey } => trust::add(&name, &pubkey),
             TrustCommand::Remove { name } => trust::remove(&name),

@@ -120,7 +120,10 @@ fn decompressor_is_detected_from_magic_bytes() {
     assert_eq!(archive::decompressor(&[0x1f, 0x8b, 0x08]), Some("gzip"));
     assert_eq!(archive::decompressor(b"BZh9"), Some("bzip2"));
     assert_eq!(archive::decompressor(b"\xfd7zXZ\x00"), Some("xz"));
-    assert_eq!(archive::decompressor(&[0x28, 0xb5, 0x2f, 0xfd]), Some("zstd"));
+    assert_eq!(
+        archive::decompressor(&[0x28, 0xb5, 0x2f, 0xfd]),
+        Some("zstd")
+    );
     assert_eq!(archive::decompressor(b"hello.txt\0"), None);
 }
 
@@ -136,7 +139,11 @@ fn signed_archives_extract_with_every_compression() {
         let (payload, _) = archive::verified_payload(&file, &trusted).unwrap();
         archive::untar(payload, &out).unwrap();
 
-        assert_eq!(fs::read_to_string(out.join("hello.txt")).unwrap(), "hello", "{label}");
+        assert_eq!(
+            fs::read_to_string(out.join("hello.txt")).unwrap(),
+            "hello",
+            "{label}"
+        );
         fs::remove_dir_all(src).unwrap();
         fs::remove_dir_all(out).unwrap();
     }
