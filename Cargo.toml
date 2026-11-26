@@ -7,4 +7,5 @@ edition = "2024"
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
 ed25519-dalek = { version = "2", features = ["rand_core"] }
+hex = "0.4.3"
 rand_core = { version = "0.6", features = ["getrandom"] }
